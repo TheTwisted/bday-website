@@ -8,5 +8,11 @@
     "imageAlt": "Pooneh holding a birthday cake with a single candle",
     "titleLines": ["Pooneh’s", "Birthday"],
     "age": "25"
+  },
+  "when": {
+    "label": "When",
+    "dates": "1405/10/25 - 2027/01/15",
+    "weekdays": "Jom'e - Friday",
+    "description": "Jom'e. The twenty-fifth of Dey, deep in winter, when the week exhales into Friday. The fifteenth of January, 2027."
   }
 }

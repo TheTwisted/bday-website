@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion, type Transition } from "framer-motion";
 import content from "@/content.json";
 
@@ -18,26 +17,8 @@ export function Hero() {
   const reduceMotion = useReducedMotion() === true;
 
   return (
-    <section className="relative isolate flex h-dvh w-full min-w-0 flex-col justify-end overflow-hidden bg-black">
-      <motion.div
-        className="absolute inset-0"
-        initial={reduceMotion ? false : { scale: 1.08, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={
-          reduceMotion ? { duration: 0 } : { duration: 2.2, ease: EASE }
-        }
-      >
-        <Image
-          src="/background.png"
-          alt={content.hero.imageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_30%] lg:origin-center lg:scale-[0.7] lg:object-contain lg:object-center"
-        />
-      </motion.div>
-
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent" />
+    <section className="relative z-10 flex h-dvh w-full min-w-0 flex-col justify-end overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/70 via-black/25 to-transparent" />
 
       <div className="relative z-10 flex w-full min-w-0 flex-col items-start px-5 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-14 md:px-16 md:pb-20">
         <motion.h1
