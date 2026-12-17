@@ -1,0 +1,12 @@
+{
+  "locale": "en",
+  "meta": {
+    "title": "Pooneh's Birthday",
+    "description": "An invitation to Pooneh's birthday."
+  },
+  "hero": {
+    "imageAlt": "Pooneh holding a birthday cake with a single candle",
+    "titleLines": ["Pooneh’s", "Birthday"],
+    "age": "25"
+  }
+}

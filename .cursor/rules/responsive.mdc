@@ -1,0 +1,25 @@
+---
+description: Keep every screen responsive and polished on mobile
+alwaysApply: true
+---
+
+# Responsive layout
+
+Every page, component, and change must look correct from 320px wide through desktop. Build mobile first, then add `sm`, `md`, and `lg` enhancements. Do not ship a layout that only works on a wide screen.
+
+- No horizontal scroll. Text, images, and controls stay inside the viewport.
+- Prefer `w-full`, `max-w-*`, and fluid spacing. Do not use fixed widths or large padding that overflow a phone.
+- Stack columns and action groups on small screens. Put them in a row only from `sm` or `md` up.
+- Touch targets are at least 44px tall. Keep gap between tappable controls.
+- Images and media use `max-w-full` and never overflow their container.
+- Type and spacing scale up with the viewport. Headings must wrap, not clip.
+- Before finishing UI work, check the changed screen at a phone width and a desktop width.
+
+```tsx
+// Bad: a fixed width wider than a phone, plus large padding
+<main className="w-auto px-16">
+
+// Good: fluid, stacked on small screens
+<main className="w-full max-w-3xl px-4 py-8 sm:px-8 md:px-16">
+  <div className="flex flex-col gap-4 sm:flex-row">
+```
