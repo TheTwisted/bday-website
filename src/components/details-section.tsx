@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import content from "@/content.json";
 import {
@@ -16,7 +17,16 @@ function PlaceIcon({ id, className }: { id: string; className?: string }) {
   return <EntranceIcon className={className} />;
 }
 
-function EntranceArrow({ reduceMotion }: { reduceMotion: boolean }) {
+function EntranceArrow({
+  reduceMotion,
+  play,
+}: {
+  reduceMotion: boolean;
+  play: boolean;
+}) {
+  const hidden = { pathLength: 0, opacity: 0 };
+  const shown = { pathLength: 1, opacity: 1 };
+
   return (
     <svg
       viewBox="0 0 48 72"
@@ -29,11 +39,12 @@ function EntranceArrow({ reduceMotion }: { reduceMotion: boolean }) {
         stroke="currentColor"
         strokeWidth="1.7"
         strokeLinecap="round"
-        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
-        whileInView={{ pathLength: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.6 }}
+        initial={reduceMotion ? false : hidden}
+        animate={play ? shown : hidden}
         transition={
-          reduceMotion ? { duration: 0 } : { duration: 1.15, ease: EASE, delay: 0.25 }
+          reduceMotion || !play
+            ? { duration: 0 }
+            : { duration: 1.15, ease: EASE, delay: 0.25 }
         }
       />
       <motion.path
@@ -43,11 +54,12 @@ function EntranceArrow({ reduceMotion }: { reduceMotion: boolean }) {
         strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
-        initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
-        whileInView={{ pathLength: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.6 }}
+        initial={reduceMotion ? false : hidden}
+        animate={play ? shown : hidden}
         transition={
-          reduceMotion ? { duration: 0 } : { duration: 0.45, ease: EASE, delay: 1.15 }
+          reduceMotion || !play
+            ? { duration: 0 }
+            : { duration: 0.45, ease: EASE, delay: 1.15 }
         }
       />
     </svg>
@@ -56,18 +68,54 @@ function EntranceArrow({ reduceMotion }: { reduceMotion: boolean }) {
 
 export function DetailsSection() {
   const reduceMotion = useReducedMotion() === true;
+  const sectionRef = useRef<HTMLElement>(null);
+  const reachedRef = useRef(false);
+  const [reached, setReached] = useState(false);
+  const [visit, setVisit] = useState(0);
   const entrance = content.where.places.find((place) => place.id === "entrance");
   const logos = content.where.places.filter((place) => place.id !== "entrance");
+  const play = reduceMotion || reached;
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || reduceMotion) return;
+
+    const check = () => {
+      const top = section.getBoundingClientRect().top;
+      const aligned = Math.abs(top) <= 12;
+      const away = Math.abs(top) >= window.innerHeight - 24;
+
+      if (aligned && !reachedRef.current) {
+        reachedRef.current = true;
+        setReached(true);
+        setVisit((value) => value + 1);
+      } else if (away && reachedRef.current) {
+        reachedRef.current = false;
+        setReached(false);
+      }
+    };
+
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("scrollend", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("scrollend", check);
+    };
+  }, [reduceMotion]);
 
   return (
-    <section className="relative z-10 flex min-h-dvh w-full min-w-0 items-center bg-black/70 px-5 py-20 sm:px-10 md:px-16">
+    <section
+      ref={sectionRef}
+      className="relative z-10 flex min-h-dvh w-full min-w-0 snap-start snap-always items-center bg-black/70 px-5 py-20 sm:px-10 md:px-16"
+    >
       <motion.div
+        key={visit}
         className="grid w-full min-w-0 grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-10"
         initial={reduceMotion ? false : { opacity: 0, y: 36 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
+        animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
         transition={
-          reduceMotion ? { duration: 0 } : { duration: 1.1, ease: EASE }
+          reduceMotion || !play ? { duration: 0 } : { duration: 1.1, ease: EASE }
         }
       >
         <div className="flex min-w-0 flex-col items-start">
@@ -122,7 +170,7 @@ export function DetailsSection() {
                   <EntranceIcon className="h-5 w-5 shrink-0" />
                   <span>{entrance.label}</span>
                 </a>
-                <EntranceArrow reduceMotion={reduceMotion} />
+                <EntranceArrow reduceMotion={reduceMotion} play={play} />
               </div>
             ) : null}
           </div>

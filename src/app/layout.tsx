@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={content.locale}
-      className={`${eduHand.variable} ${splash.variable} ${notoSansArabic.variable} h-full antialiased`}
+      className={`${eduHand.variable} ${splash.variable} ${notoSansArabic.variable} h-full snap-y snap-mandatory antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
