@@ -30,7 +30,7 @@ function EntranceArrow({
   return (
     <svg
       viewBox="0 0 96 128"
-      className="mt-2 h-28 w-20 text-white [filter:drop-shadow(0_0_8px_rgba(255,255,255,0.35))] sm:mt-3 sm:h-32 sm:w-24"
+      className="mt-1 h-16 w-12 text-white [filter:drop-shadow(0_0_8px_rgba(255,255,255,0.35))] sm:mt-3 sm:h-32 sm:w-24"
       aria-hidden="true"
     >
       <motion.path
@@ -107,75 +107,75 @@ export function DetailsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 flex min-h-dvh w-full min-w-0 snap-start snap-always flex-col bg-black/70 px-5 py-8 sm:px-10 sm:py-16 md:px-16 md:py-20"
+      className="relative z-10 flex min-h-dvh w-full min-w-0 snap-start snap-always flex-col bg-black/70 px-5 pt-10 pb-20 sm:px-10 sm:py-16 md:px-16 md:py-20"
     >
       <motion.div
         key={visit}
-        className="flex w-full min-w-0 flex-1 flex-col justify-between gap-8 sm:gap-12"
+        className="flex w-full min-w-0 flex-1 flex-col justify-start gap-8 sm:justify-between sm:gap-12"
         initial={reduceMotion ? false : { opacity: 0, y: 36 }}
         animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
         transition={
           reduceMotion || !play ? { duration: 0 } : { duration: 1.1, ease: EASE }
         }
       >
-        <div className="grid w-full min-w-0 flex-1 grid-cols-1 items-center gap-8 sm:gap-14 lg:grid-cols-2 lg:gap-10">
-        <div className="flex min-w-0 flex-col items-start">
-          <h2 className="font-title text-[clamp(3.5rem,10vw,7rem)] leading-none text-white">
-            {content.when.label}
-          </h2>
-          <p className="mt-6 w-full min-w-0 text-[clamp(1.2rem,3.4vw,2rem)] leading-snug text-white sm:mt-8">
-            {content.when.dates}
-          </p>
-          <p className="mt-2 w-full min-w-0 text-[clamp(1.75rem,4.5vw,2rem)] leading-[1.15] text-white">
-            {content.when.weekdays}
-          </p>
-          <p className="mt-2 w-full min-w-0 text-[clamp(1.2rem,3.4vw,2rem)] leading-snug text-white">
-            {content.when.time}
-          </p>
-        </div>
-
-        <div className="flex min-w-0 flex-col items-start lg:items-end">
-          <h2 className="font-title text-[clamp(3.5rem,10vw,7rem)] leading-none text-white">
-            {content.where.label}
-          </h2>
-          <p className="mt-6 w-full min-w-0 text-[clamp(1.2rem,3.4vw,2rem)] leading-snug text-white sm:mt-8 lg:text-right">
-            {content.where.place}
-          </p>
-          <div className="mt-8 flex max-w-full flex-wrap items-start gap-3">
-            {logos.map((place) => {
-              const linked = place.href.length > 0;
-
-              return (
-                <a
-                  key={place.id}
-                  href={linked ? place.href : undefined}
-                  target={linked ? "_blank" : undefined}
-                  rel={linked ? "noopener noreferrer" : undefined}
-                  aria-label={place.label}
-                  aria-disabled={linked ? undefined : true}
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 transition hover:bg-white/20"
-                >
-                  <PlaceIcon id={place.id} className="h-7 w-7" />
-                </a>
-              );
-            })}
-            {entrance ? (
-              <div className="flex flex-col items-center">
-                <a
-                  href={entrance.href.length > 0 ? entrance.href : undefined}
-                  target={entrance.href.length > 0 ? "_blank" : undefined}
-                  rel={entrance.href.length > 0 ? "noopener noreferrer" : undefined}
-                  aria-disabled={entrance.href.length > 0 ? undefined : true}
-                  className="flex h-14 items-center justify-center gap-2 rounded-full bg-white px-5 text-base text-black transition hover:bg-white/85"
-                >
-                  <EntranceIcon className="h-5 w-5 shrink-0" />
-                  <span>{entrance.label}</span>
-                </a>
-                <EntranceArrow reduceMotion={reduceMotion} play={play} />
-              </div>
-            ) : null}
+        <div className="grid w-full min-w-0 grid-cols-1 items-center gap-8 sm:flex-1 sm:gap-14 lg:grid-cols-2 lg:gap-10">
+          <div className="flex min-w-0 flex-col items-start">
+            <h2 className="font-title text-[clamp(3.5rem,10vw,7rem)] leading-none text-white">
+              {content.when.label}
+            </h2>
+            <p className="mt-6 w-full min-w-0 text-[clamp(1.2rem,3.4vw,2rem)] leading-snug text-white sm:mt-8">
+              {content.when.dates}
+            </p>
+            <p className="mt-2 w-full min-w-0 text-[clamp(1.75rem,4.5vw,2rem)] leading-[1.15] text-white">
+              {content.when.weekdays}
+            </p>
+            <p className="mt-2 w-full min-w-0 text-[clamp(1.2rem,3.4vw,2rem)] leading-snug text-white">
+              {content.when.time}
+            </p>
           </div>
-        </div>
+
+          <div className="flex min-w-0 flex-col items-start lg:items-end">
+            <h2 className="font-title text-[clamp(3.5rem,10vw,7rem)] leading-none text-white">
+              {content.where.label}
+            </h2>
+            <p className="mt-6 w-full min-w-0 text-[clamp(1.2rem,3.4vw,2rem)] leading-snug text-white sm:mt-8 lg:text-right">
+              {content.where.place}
+            </p>
+            <div className="mt-8 flex max-w-full flex-wrap items-start gap-3">
+              {logos.map((place) => {
+                const linked = place.href.length > 0;
+
+                return (
+                  <a
+                    key={place.id}
+                    href={linked ? place.href : undefined}
+                    target={linked ? "_blank" : undefined}
+                    rel={linked ? "noopener noreferrer" : undefined}
+                    aria-label={place.label}
+                    aria-disabled={linked ? undefined : true}
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/10 transition hover:bg-white/20"
+                  >
+                    <PlaceIcon id={place.id} className="h-7 w-7" />
+                  </a>
+                );
+              })}
+              {entrance ? (
+                <div className="flex flex-col items-center">
+                  <a
+                    href={entrance.href.length > 0 ? entrance.href : undefined}
+                    target={entrance.href.length > 0 ? "_blank" : undefined}
+                    rel={entrance.href.length > 0 ? "noopener noreferrer" : undefined}
+                    aria-disabled={entrance.href.length > 0 ? undefined : true}
+                    className="flex h-14 items-center justify-center gap-2 rounded-full bg-white px-5 text-[0.7rem] md:text-base text-black transition hover:bg-white/85"
+                  >
+                    <EntranceIcon className="h-5 w-5 shrink-0" />
+                    <span>{entrance.label}</span>
+                  </a>
+                  <EntranceArrow reduceMotion={reduceMotion} play={play} />
+                </div>
+              ) : null}
+            </div>
+          </div>
         </div>
 
         <div className="mx-auto flex w-fit max-w-full min-w-0 items-end justify-center gap-3 sm:gap-6">

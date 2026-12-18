@@ -59,7 +59,7 @@ export function Hero() {
 
       <div
         key={visit}
-        className="relative z-10 flex w-full min-w-0 flex-col items-start px-5 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-14 md:px-16 md:pb-20"
+        className="relative z-10 flex w-full min-w-0 flex-col items-start px-5 pb-[max(6.5rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-14 md:px-16 md:pb-20"
       >
         <motion.h1
           className="font-hand w-full min-w-0 text-[clamp(1.7rem,5.6vw,4.6rem)] leading-[1.05] text-white [text-shadow:0_10px_40px_rgba(0,0,0,0.55)]"

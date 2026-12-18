@@ -33,13 +33,13 @@
       },
       {
         "id": "entrance",
-        "label": "Entrance location",
+        "label": "Entrance location and Parking",
         "href": "/entrance.mp4"
       }
     ]
   },
   "theme": {
     "label": "Theme",
-    "line": "chic - black - do not forget to bring your sunglasses"
+    "line": "chic - black - Do not forget to bring your sunglasses"
   }
 }
