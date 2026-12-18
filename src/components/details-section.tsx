@@ -117,7 +117,7 @@ export function DetailsSection() {
           </div>
         </div>
 
-        <div className="mx-auto flex w-fit max-w-full min-w-0 items-end justify-center gap-3 sm:gap-6 lg:absolute lg:bottom-20 lg:left-1/2 lg:w-max lg:max-w-[calc(100%-8rem)] lg:-translate-x-1/2">
+        <div className="mx-auto flex w-fit max-w-full min-w-0 items-end justify-center gap-3 sm:gap-6 lg:absolute lg:bottom-0 lg:left-1/2 lg:w-max lg:max-w-[calc(100%-8rem)] lg:-translate-x-1/2">
           <h2 className="font-title shrink-0 text-[clamp(2.75rem,9vw,5.5rem)] leading-none text-white">
             {content.theme.label}
           </h2>
