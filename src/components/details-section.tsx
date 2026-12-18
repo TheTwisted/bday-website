@@ -29,29 +29,29 @@ function EntranceArrow({
 
   return (
     <svg
-      viewBox="0 0 48 72"
-      className="mt-2 h-16 w-12 text-white"
+      viewBox="0 0 96 128"
+      className="mt-3 h-32 w-24 text-white [filter:drop-shadow(0_0_8px_rgba(255,255,255,0.35))]"
       aria-hidden="true"
     >
       <motion.path
-        d="M16 64 C 8 48, 10 34, 22 24 C 30 18, 26 16, 24 12"
+        d="M36 120 C 18 98, 24 74, 40 56 C 52 42, 54 28, 48 18"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="2.6"
         strokeLinecap="round"
         initial={reduceMotion ? false : hidden}
         animate={play ? shown : hidden}
         transition={
           reduceMotion || !play
             ? { duration: 0 }
-            : { duration: 1.15, ease: EASE, delay: 0.25 }
+            : { duration: 1.35, ease: EASE, delay: 0.15 }
         }
       />
       <motion.path
-        d="M15 22 C 18 12, 21 6, 24 2 M24 2 C 28 10, 32 16, 35 24"
+        d="M34 32 C 37 22, 41 12, 46 5 C 47 3.6, 48 3, 48 3 M48 3 C 51 10, 55 18, 62 28 C 65 33, 68 36, 70 38"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.7"
+        strokeWidth="2.6"
         strokeLinecap="round"
         strokeLinejoin="round"
         initial={reduceMotion ? false : hidden}
@@ -59,7 +59,7 @@ function EntranceArrow({
         transition={
           reduceMotion || !play
             ? { duration: 0 }
-            : { duration: 0.45, ease: EASE, delay: 1.15 }
+            : { duration: 0.4, ease: EASE, delay: 1.35 }
         }
       />
     </svg>
