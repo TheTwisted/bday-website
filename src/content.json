@@ -13,6 +13,27 @@
     "label": "When",
     "dates": "1405/10/25 - 2027/01/15",
     "weekdays": "Jom'e - Friday",
-    "description": "Jom'e. The twenty-fifth of Dey, deep in winter, when the week exhales into Friday. The fifteenth of January, 2027."
+    "time": "6pm - 12am"
+  },
+  "where": {
+    "label": "Where",
+    "place": "Tehran - Dehkadeh-ye-Olympic - Royal Tower",
+    "places": [
+      {
+        "id": "neshan",
+        "label": "Neshan location",
+        "href": ""
+      },
+      {
+        "id": "google",
+        "label": "Google Map",
+        "href": ""
+      },
+      {
+        "id": "entrance",
+        "label": "Entrance location",
+        "href": ""
+      }
+    ]
   }
 }

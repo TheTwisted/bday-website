@@ -8,8 +8,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-edu-hand), cursive;
-  --font-title: var(--font-splash), cursive;
+  --font-sans: var(--font-edu-hand), var(--font-noto-arabic), cursive;
+  --font-title: var(--font-splash), var(--font-noto-arabic), cursive;
+  --font-persian: var(--font-noto-arabic), sans-serif;
 }
 
 html {
@@ -19,10 +20,10 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-edu-hand), cursive;
+  font-family: var(--font-edu-hand), var(--font-noto-arabic), cursive;
 }
 
 .font-hand {
-  font-family: var(--font-edu-hand), cursive;
+  font-family: var(--font-edu-hand), var(--font-noto-arabic), cursive;
 }
 

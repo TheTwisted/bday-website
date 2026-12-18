@@ -1,13 +1,13 @@
 import { Backdrop } from "@/components/backdrop";
+import { DetailsSection } from "@/components/details-section";
 import { Hero } from "@/components/hero";
-import { WhenSection } from "@/components/when-section";
 
 export default function Home() {
   return (
     <>
       <Backdrop />
       <Hero />
-      <WhenSection />
+      <DetailsSection />
     </>
   );
 }
