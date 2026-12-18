@@ -6,8 +6,10 @@
   },
   "hero": {
     "imageAlt": "Pooneh holding a birthday cake with a single candle",
-    "titleLines": ["Pooneh’s", "Birthday"],
-    "age": "25"
+    "before": "Pooneh’s",
+    "age": "25",
+    "ordinal": "th",
+    "secondLine": "birthday Invitation"
   },
   "when": {
     "label": "When",

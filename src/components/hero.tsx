@@ -62,26 +62,22 @@ export function Hero() {
         className="relative z-10 flex w-full min-w-0 flex-col items-start px-5 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-10 sm:pb-14 md:px-16 md:pb-20"
       >
         <motion.h1
-          className="font-hand w-full min-w-0 text-[clamp(3.15rem,8vw,6.5rem)] leading-[1.05] text-white [text-shadow:0_10px_40px_rgba(0,0,0,0.55)]"
+          className="font-hand w-full min-w-0 text-[clamp(1.7rem,5.6vw,4.6rem)] leading-[1.05] text-white [text-shadow:0_10px_40px_rgba(0,0,0,0.55)]"
           initial={reduceMotion ? false : { opacity: 0, y: 32 }}
           animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
           transition={play ? rise(0.4, reduceMotion) : { duration: 0 }}
         >
-          {content.hero.titleLines.map((line, index) => (
-            <span key={line} className="block sm:inline">
-              {line}
-              {index < content.hero.titleLines.length - 1 ? " " : null}
+          <span className="flex flex-wrap items-baseline gap-x-3">
+            <span>{content.hero.before}</span>
+            <span className="inline-flex items-baseline">
+              <span className="font-title text-[clamp(3rem,10vw,8rem)] leading-none [text-shadow:0_16px_50px_rgba(0,0,0,0.45)]">
+                {content.hero.age}
+              </span>
+              <span>{content.hero.ordinal}</span>
             </span>
-          ))}
+          </span>
+          <span className="mt-1 block">{content.hero.secondLine}</span>
         </motion.h1>
-        <motion.p
-          className="font-title mt-1 pb-2 text-[clamp(4.5rem,16vw,10rem)] leading-[1.15] text-white [text-shadow:0_16px_50px_rgba(0,0,0,0.45)]"
-          initial={reduceMotion ? false : { opacity: 0, y: 42 }}
-          animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 42 }}
-          transition={play ? rise(0.75, reduceMotion) : { duration: 0 }}
-        >
-          {content.hero.age}
-        </motion.p>
       </div>
     </section>
   );
