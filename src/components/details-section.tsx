@@ -30,7 +30,7 @@ function EntranceArrow({
   return (
     <svg
       viewBox="0 0 96 128"
-      className="mt-3 h-32 w-24 text-white [filter:drop-shadow(0_0_8px_rgba(255,255,255,0.35))]"
+      className="mt-2 h-28 w-20 text-white [filter:drop-shadow(0_0_8px_rgba(255,255,255,0.35))] sm:mt-3 sm:h-32 sm:w-24"
       aria-hidden="true"
     >
       <motion.path
@@ -107,17 +107,18 @@ export function DetailsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-10 flex min-h-dvh w-full min-w-0 snap-start snap-always items-center bg-black/70 px-5 py-20 sm:px-10 md:px-16"
+      className="relative z-10 flex min-h-dvh w-full min-w-0 snap-start snap-always flex-col bg-black/70 px-5 py-8 sm:px-10 sm:py-16 md:px-16 md:py-20"
     >
       <motion.div
         key={visit}
-        className="grid w-full min-w-0 grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-10"
+        className="flex w-full min-w-0 flex-1 flex-col justify-between gap-8 sm:gap-12"
         initial={reduceMotion ? false : { opacity: 0, y: 36 }}
         animate={play ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
         transition={
           reduceMotion || !play ? { duration: 0 } : { duration: 1.1, ease: EASE }
         }
       >
+        <div className="grid w-full min-w-0 flex-1 grid-cols-1 items-center gap-8 sm:gap-14 lg:grid-cols-2 lg:gap-10">
         <div className="flex min-w-0 flex-col items-start">
           <h2 className="font-title text-[clamp(3.5rem,10vw,7rem)] leading-none text-white">
             {content.when.label}
@@ -174,6 +175,16 @@ export function DetailsSection() {
               </div>
             ) : null}
           </div>
+        </div>
+        </div>
+
+        <div className="mx-auto flex w-fit max-w-full min-w-0 items-end justify-center gap-3 sm:gap-6">
+          <h2 className="font-title shrink-0 text-[clamp(2.75rem,9vw,5.5rem)] leading-none text-white">
+            {content.theme.label}
+          </h2>
+          <p className="min-w-0 pb-1 text-[clamp(1.05rem,2.8vw,1.85rem)] leading-snug text-white sm:pb-3">
+            {content.theme.line}
+          </p>
         </div>
       </motion.div>
     </section>
