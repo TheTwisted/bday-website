@@ -1,5 +1,5 @@
 {
-  "name": "birthday",
+  "name": "birthday invitation",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,9 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "framer-motion": "^15.0.3",
     "next": "16.5.3",
-    "radix-ui": "^1.9.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

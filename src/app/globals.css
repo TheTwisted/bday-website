@@ -8,9 +8,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-edu-hand), var(--font-noto-arabic), cursive;
-  --font-title: var(--font-splash), var(--font-noto-arabic), cursive;
-  --font-persian: var(--font-noto-arabic), sans-serif;
+  --font-sans: var(--font-edu-hand), cursive;
+  --font-title: var(--font-splash), cursive;
 }
 
 html {
@@ -20,10 +19,86 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-edu-hand), var(--font-noto-arabic), cursive;
+  font-family: var(--font-edu-hand), cursive;
 }
 
 .font-hand {
-  font-family: var(--font-edu-hand), var(--font-noto-arabic), cursive;
+  font-family: var(--font-edu-hand), cursive;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.rise {
+  opacity: 0;
+}
+
+.rise-play {
+  animation: rise 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rise-wait {
+  animation-delay: 0.4s;
+}
+
+.backdrop-settle {
+  animation: settle 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.arrow-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.arrow-draw .arrow-shaft {
+  animation: draw 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.arrow-draw .arrow-head {
+  animation: draw 0.4s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .rise-play,
+  .backdrop-settle {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .arrow-line,
+  .arrow-draw .arrow-shaft,
+  .arrow-draw .arrow-head {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
 

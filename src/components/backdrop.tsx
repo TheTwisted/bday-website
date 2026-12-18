@@ -2,10 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import content from "@/content.json";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 function largeViewportHeight(): number {
   const probe = document.createElement("div");
@@ -20,7 +17,6 @@ function largeViewportHeight(): number {
 }
 
 export function Backdrop() {
-  const reduceMotion = useReducedMotion() === true;
   const [height, setHeight] = useState<number | null>(null);
 
   useEffect(() => {
@@ -50,14 +46,7 @@ export function Backdrop() {
       className="pointer-events-none fixed top-0 left-0 z-0 w-full overflow-hidden bg-black"
       style={{ height: height ?? "100lvh" }}
     >
-      <motion.div
-        className="absolute inset-0"
-        initial={reduceMotion ? false : { scale: 1.08, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={
-          reduceMotion ? { duration: 0 } : { duration: 2.2, ease: EASE }
-        }
-      >
+      <div className="backdrop-settle absolute inset-0">
         <Image
           src="/background.jpg"
           alt={content.hero.imageAlt}
@@ -66,7 +55,7 @@ export function Backdrop() {
           sizes="100vw"
           className="object-cover object-[center_30%] lg:origin-center lg:scale-[0.7] lg:object-contain lg:object-center"
         />
-      </motion.div>
+      </div>
     </div>
   );
 }

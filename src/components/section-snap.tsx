@@ -52,17 +52,15 @@ export function SectionSnap() {
   useEffect(() => {
     let lockedUntil = 0;
     let touchStartY = 0;
+    let touchDecided = false;
+    let touchTarget: number | null = null;
 
-    const go = (direction: number) => {
+    const go = (top: number) => {
       const now = performance.now();
-      if (now < lockedUntil) return true;
-
-      const top = destination(direction);
-      if (top === null) return false;
+      if (now < lockedUntil) return;
 
       lockedUntil = now + LOCK_MS;
       scrollToSection(top);
-      return true;
     };
 
     const onWheel = (event: WheelEvent) => {
@@ -72,29 +70,42 @@ export function SectionSnap() {
         return;
       }
       if (Math.abs(event.deltaY) < WHEEL_THRESHOLD) return;
-      if (go(event.deltaY)) event.preventDefault();
+
+      const top = destination(event.deltaY);
+      if (top === null) return;
+
+      event.preventDefault();
+      go(top);
     };
 
     const onTouchStart = (event: TouchEvent) => {
       touchStartY = event.touches[0]?.clientY ?? 0;
+      touchDecided = false;
+      touchTarget = null;
     };
 
     const onTouchMove = (event: TouchEvent) => {
       const y = event.touches[0]?.clientY;
       if (y === undefined) return;
+
       const delta = touchStartY - y;
       if (Math.abs(delta) < SWIPE_THRESHOLD) return;
-      if (performance.now() < lockedUntil || destination(delta) !== null) {
+      if (performance.now() < lockedUntil) {
         event.preventDefault();
+        return;
       }
+      if (!touchDecided) {
+        touchTarget = destination(delta);
+        touchDecided = true;
+      }
+      if (touchTarget !== null) event.preventDefault();
     };
 
     const onTouchEnd = (event: TouchEvent) => {
       const y = event.changedTouches[0]?.clientY;
-      if (y === undefined) return;
-      const delta = touchStartY - y;
-      if (Math.abs(delta) < SWIPE_THRESHOLD) return;
-      go(delta);
+      if (y === undefined || touchTarget === null) return;
+      if (Math.abs(touchStartY - y) < SWIPE_THRESHOLD) return;
+      go(touchTarget);
     };
 
     window.addEventListener("wheel", onWheel, { passive: false });
