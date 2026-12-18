@@ -20,7 +20,7 @@ export function Backdrop() {
         }
       >
         <Image
-          src="/background.png"
+          src="/background.jpg"
           alt={content.hero.imageAlt}
           fill
           priority
